@@ -59,5 +59,80 @@ class Customer
     {
         return pin == pinCode;
     }
+}
 
+class Program
+{
+    static void Main()
+    {
+        Person person = new Person("Anna Andersson", "850101-1234");
+        Customer customer = new Customer(person);
+
+        Console.Write("Ange PIN-kod: ");
+        string enteredPin = Console.ReadLine();
+
+        if (customer.Authenticate(enteredPin))
+        {
+            Console.WriteLine($"Välkommen, {customer.Person.Name}!");
+
+            bool running = true;
+            while (running)
+            {
+                Console.WriteLine("\n--- Meny ---");
+                Console.WriteLine("1. Sätt in pengar");
+                Console.WriteLine("2. Ta ut pengar");
+                Console.WriteLine("3. Visa saldo");
+                Console.WriteLine("4. Avsluta");
+                Console.Write("Välj ett alternativ: ");
+                string choice = Console.ReadLine();
+
+                switch (choice)
+                {
+                    case "1":
+                        Console.Write("Ange belopp att sätta in: ");
+                        if (decimal.TryParse(Console.ReadLine(), out decimal depositAmount))
+                        {
+                            customer.Account.Deposit(depositAmount);
+                            Console.WriteLine($"Nytt saldo: {customer.Account.Balance} kr");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Ogiltigt belopp.");
+                        }
+                        break;
+
+                    case "2":
+                        Console.Write("Ange belopp att ta ut: ");
+                        if (decimal.TryParse(Console.ReadLine(), out decimal withdrawAmount))
+                        {
+                            customer.Account.Withdraw(withdrawAmount);
+                            Console.WriteLine($"Nytt saldo: {customer.Account.Balance} kr");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Ogiltigt belopp.");
+                        }
+                        break;
+
+                    case "3":
+                        Console.WriteLine($"Ditt saldo är: {customer.Account.Balance} kr");
+                        break;    
+
+                    case "4":
+                        running = false;
+                        Console.WriteLine("Tack för att du använde bankomaten!");
+                        break;
+
+                    default:
+                        Console.WriteLine("Ogiltigt val. Försök igen.");
+                        break;
+
+                }
+            }
+        }
+        else
+        {
+            Console.WriteLine("Felaktig PIN-kod. Åtkomst nekad.");
+        }
+    }
 }
