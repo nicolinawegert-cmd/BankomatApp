@@ -28,4 +28,16 @@ class BankaAccount
         Console.WriteLine("Otillräckligt saldo eller ogiltigt belopp.");
         }
     }
-}    
+}  
+
+class Person
+{
+    public string Name { get; }
+    public string PersonalNumber { get;}
+
+    public Person(string name, string personalNumber)
+    {
+        Name = name;
+        PersonalNumber = personalNumber;
+    }
+}
